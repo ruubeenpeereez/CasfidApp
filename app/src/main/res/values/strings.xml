@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">CasfidApp</string>
+    <string name="phone_format">Teléfono: </string>
+    <string name="gender_format">Género: </string>
+    <string name="fecha_nacimiento_format">Fecha nacimiento: </string>
+    <string name="fecha_alta_format">Fecha alta: </string>
+    <string name="address_format">Dirección: </string>
+    <string name="nationality_format">Nacionalidad: </string>
+</resources>
