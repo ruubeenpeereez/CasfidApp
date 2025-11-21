@@ -11,7 +11,6 @@ import android.provider.ContactsContract;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.StyleSpan;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -30,10 +29,12 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+import dagger.hilt.android.AndroidEntryPoint;
 import es.ruben.casfidapp.R;
 import es.ruben.casfidapp.domain.model.RandomUserDomain;
 import es.ruben.casfidapp.util.Constants;
 
+@AndroidEntryPoint
 public class UserDetailActivity extends AppCompatActivity {
 
     private ImageView imgUser;

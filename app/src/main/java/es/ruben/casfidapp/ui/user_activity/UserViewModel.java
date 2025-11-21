@@ -6,16 +6,21 @@ import androidx.lifecycle.ViewModel;
 
 import java.util.List;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.lifecycle.HiltViewModel;
 import es.ruben.casfidapp.data.repository.RandomUserRepository;
 import es.ruben.casfidapp.domain.model.RandomUserDomain;
 import es.ruben.casfidapp.domain.usecase.GetRandomUserUseCase;
 
+@HiltViewModel
 public class UserViewModel extends ViewModel {
     private final GetRandomUserUseCase useCase;
     private final MutableLiveData<List<RandomUserDomain>> usersLiveData = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loadingLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
+    @Inject
     public UserViewModel(GetRandomUserUseCase useCase) {
         this.useCase = useCase;
     }

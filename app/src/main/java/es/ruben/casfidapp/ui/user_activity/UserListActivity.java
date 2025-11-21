@@ -12,18 +12,17 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.List;
-
+import dagger.hilt.android.AndroidEntryPoint;
 import es.ruben.casfidapp.R;
 import es.ruben.casfidapp.data.remote.RandomUsersDataSource;
 import es.ruben.casfidapp.data.remote.RandomUsersDataSourceImpl;
-import es.ruben.casfidapp.data.repository.Impl.RandomUserRepositoryImpl;
+import es.ruben.casfidapp.data.repository.RandomUserRepositoryImpl;
 import es.ruben.casfidapp.data.repository.RandomUserRepository;
-import es.ruben.casfidapp.domain.model.RandomUserDomain;
 import es.ruben.casfidapp.domain.usecase.GetRandomUserUseCase;
 import es.ruben.casfidapp.ui.user_activity.adapter.UserAdapter;
 import es.ruben.casfidapp.util.Constants;
 
+@AndroidEntryPoint
 public class UserListActivity extends AppCompatActivity {
 
     private RecyclerView rvUsers;
@@ -39,8 +38,8 @@ public class UserListActivity extends AppCompatActivity {
         RandomUsersDataSource dataSource = new RandomUsersDataSourceImpl();
         RandomUserRepository repository = new RandomUserRepositoryImpl(dataSource);
         GetRandomUserUseCase useCase = new GetRandomUserUseCase(repository);
-        UserViewModelFactory factory = new UserViewModelFactory(useCase);
-        viewModel = new ViewModelProvider(this, factory).get(UserViewModel.class);
+        viewModel = new ViewModelProvider(this).get(UserViewModel.class);
+
 
         viewModel.getLoadingLiveData().observe(this, isLoading -> {
             progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
